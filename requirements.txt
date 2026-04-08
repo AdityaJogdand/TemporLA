@@ -1,0 +1,18 @@
+# TemporLA Backend Requirements
+
+# Web Framework
+flask>=3.0.0
+flask-cors>=4.0.0
+
+# Environment
+python-dotenv>=1.0.0
+
+# Data Processing
+pandas>=2.0.0
+
+# LangChain
+langchain>=0.1.0
+langchain-google-genai>=0.0.16
+
+# Utilities
+numpy>=1.24.0
