@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
-import { Sparkles, SendHorizontal } from 'lucide-react';
+import { Sparkles, SendHorizontal, Zap } from 'lucide-react';
 import { api } from '../services/api';
 import ChatMessage from '../components/ChatMessage';
 import ChatInput from '../components/ChatInput';
@@ -9,7 +9,7 @@ const welcomeSuggestions = [
   "What's the most common action?",
   "Show me peak activity times",
   "Analyze group participation",
-  "Summarize recent trends",
+  "Summarize session trends",
 ];
 
 export default function ChatAssistant() {
@@ -35,8 +35,6 @@ export default function ChatAssistant() {
           setMessages([{ text: story, isUser: false }]);
         } catch (error) {
           console.error('Initial summary error:', error);
-          // Don't show an error message automatically on load,
-          // just let the user use the suggestions if it fails.
         } finally {
           setLoading(false);
         }
@@ -50,7 +48,6 @@ export default function ChatAssistant() {
     setMessages((prev) => [...prev, { text: message, isUser: true }]);
     setLoading(true);
 
-    // Add a placeholder for the AI response
     const aiMessageIndex = messages.length + 1;
     setMessages((prev) => [...prev, { text: '', isUser: false }]);
 
@@ -67,14 +64,14 @@ export default function ChatAssistant() {
           };
           return newMessages;
         });
-        setLoading(false); // Hide spinner once we start receiving text
+        setLoading(false);
       });
     } catch (error) {
       console.error('Chat error:', error);
       setMessages((prev) => {
         const newMessages = [...prev];
         newMessages[aiMessageIndex] = {
-          text: 'Sorry, something went wrong. Please try again.',
+          text: 'The analysis engine encountered an error. Please refine your query.',
           isUser: false,
           isError: true,
         };
@@ -92,45 +89,53 @@ export default function ChatAssistant() {
   return (
     <PageContainer
       title="Chat Assistant"
-      description="Ask questions and get AI-powered insights about your data"
+      description="Leverage LLM-powered insights to analyze complex temporal behavioral patterns"
     >
-      <div className="flex flex-col h-[calc(100vh-220px)] max-w-3xl mx-auto">
+      <div className="flex flex-col h-[calc(100vh-220px)] max-w-4xl mx-auto relative">
         {/* Messages Area */}
-        <div className="flex-1 overflow-y-auto scrollbar-thin py-6">
+        <div className="flex-1 overflow-y-auto scrollbar-thin py-6 pr-4">
           {messages.length === 0 && !loading ? (
-            <div className="flex flex-col items-center justify-center h-full text-center px-4">
-              <div className="w-16 h-16 rounded-3xl bg-white shadow-sm border border-border flex items-center justify-center mb-6">
-                <Sparkles className="w-7 h-7 text-accent" />
+            <div className="flex flex-col items-center justify-center h-full text-center px-4 scale-in">
+              <div className="w-20 h-20 rounded-[2.5rem] bg-primary shadow-premium flex items-center justify-center mb-8 transform transition-transform hover:rotate-12">
+                <Sparkles className="w-10 h-10 text-white" />
               </div>
-              <h2 className="text-xl font-bold text-text-primary mb-3">
-                How can I help you today?
+              <h2 className="text-3xl font-display font-bold text-white mb-4 tracking-tight">
+                Academic Intelligence Engine
               </h2>
-              <p className="text-sm text-text-secondary max-w-sm mb-10 leading-relaxed">
-                Analyze your temporal data, discover behavioral patterns, and get AI-powered insights in seconds.
+              <p className="text-sm text-content-muted max-w-md mb-12 leading-relaxed font-sans">
+                Ready to translate your temporal session data into pedagogical insights. 
+                Ask about group dynamics, activity surges, or session summaries.
               </p>
 
               {/* Suggestion Chips */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full max-w-xl">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full max-w-2xl">
                 {welcomeSuggestions.map((suggestion, index) => (
                   <button
                     key={index}
                     onClick={() => handleSuggestionClick(suggestion)}
-                    className="px-5 py-4 bg-white border border-border rounded-2xl text-sm font-medium text-text-secondary hover:border-accent hover:text-accent hover:shadow-md transition-all duration-300 text-left group flex items-center justify-between"
+                    className="group px-6 py-5 glass-card glass-card-hover text-left flex items-center justify-between transition-all"
                   >
-                    <span>{suggestion}</span>
-                    <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                      <SendHorizontal className="w-4 h-4" />
+                    <div className="flex items-center gap-4">
+                      <div className="p-2 rounded-lg bg-surface-premium text-primary-light group-hover:bg-primary group-hover:text-white transition-all shadow-premium">
+                        <Zap size={14} />
+                      </div>
+                      <span className="text-sm font-semibold text-slate-200 group-hover:text-white">{suggestion}</span>
                     </div>
+                    <SendHorizontal className="w-4 h-4 text-content-subtle opacity-0 group-hover:opacity-100 transition-all transform group-hover:translate-x-1" />
                   </button>
                 ))}
               </div>
             </div>
           ) : (
-            <div className="space-y-5">
+            <div className="space-y-8">
               {messages.length === 0 && loading && (
-                <div className="flex flex-col items-center justify-center h-full text-center px-4 opacity-50">
-                  <p className="text-sm text-text-secondary animate-pulse">
-                    Generating your temporal narrative...
+                <div className="flex flex-col items-center justify-center h-full text-center px-4 opacity-50 animate-fadeIn">
+                  <div className="relative w-16 h-16 mb-6">
+                    <div className="absolute inset-0 rounded-full border-4 border-primary/20"></div>
+                    <div className="absolute inset-0 rounded-full border-4 border-t-primary animate-spin"></div>
+                  </div>
+                  <p className="text-sm font-display font-bold text-white tracking-widest uppercase animate-pulse">
+                    Synthesizing Narrative...
                   </p>
                 </div>
               )}
@@ -142,12 +147,12 @@ export default function ChatAssistant() {
                 />
               ))}
               {messages.length > 0 && loading && (
-                <div className="flex justify-start animate-fadeIn">
-                  <div className="max-w-[70%] px-4 py-3 rounded-2xl bg-white border border-border rounded-bl-md shadow-sm">
-                    <div className="flex gap-1.5">
-                      <span className="w-2 h-2 bg-text-secondary rounded-full animate-bounce" style={{ animationDelay: '0ms' }}></span>
-                      <span className="w-2 h-2 bg-text-secondary rounded-full animate-bounce" style={{ animationDelay: '150ms' }}></span>
-                      <span className="w-2 h-2 bg-text-secondary rounded-full animate-bounce" style={{ animationDelay: '300ms' }}></span>
+                <div className="flex justify-start animate-fadeIn ml-14">
+                  <div className="px-6 py-4 rounded-3xl bg-surface-card border border-white/5 shadow-premium">
+                    <div className="flex gap-2">
+                      <span className="w-1.5 h-1.5 bg-primary-light rounded-full animate-bounce" style={{ animationDelay: '0ms' }}></span>
+                      <span className="w-1.5 h-1.5 bg-primary-light rounded-full animate-bounce" style={{ animationDelay: '150ms' }}></span>
+                      <span className="w-1.5 h-1.5 bg-primary-light rounded-full animate-bounce" style={{ animationDelay: '300ms' }}></span>
                     </div>
                   </div>
                 </div>
@@ -158,11 +163,13 @@ export default function ChatAssistant() {
         </div>
 
         {/* Input Area */}
-        <div className="pt-4 pb-2">
-          <div className="relative">
+        <div className="mt-6">
+          <div className="glass-card p-2 bg-surface-premium border-white/10 shadow-premium focus-within:border-primary/40 transition-all">
             <ChatInput onSend={handleSend} disabled={loading} />
-            <p className="text-xs text-text-secondary text-center mt-3">
-              Press Enter to send, Shift+Enter for new line
+          </div>
+          <div className="flex items-center justify-center gap-4 mt-4">
+            <p className="text-[10px] font-bold text-content-subtle uppercase tracking-[0.2em]">
+              TemporLA Intelligence • v1.0
             </p>
           </div>
         </div>

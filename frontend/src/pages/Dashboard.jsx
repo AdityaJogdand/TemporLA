@@ -27,10 +27,10 @@ export default function Dashboard() {
       <PageContainer title="Dashboard" description="Analyzing your learning metrics...">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {[1, 2, 3, 4].map((i) => (
-            <div key={i} className="glass-card p-6 h-40 animate-pulse bg-white/5"></div>
+            <div key={i} className="glass-card p-6 h-40 animate-pulse bg-surface-card"></div>
           ))}
         </div>
-        <div className="mt-8 glass-card p-8 h-64 animate-pulse bg-white/5"></div>
+        <div className="mt-8 glass-card p-8 h-64 animate-pulse bg-surface-card"></div>
       </PageContainer>
     );
   }
@@ -76,9 +76,9 @@ export default function Dashboard() {
           <div className="flex items-center justify-between mb-8">
             <div>
               <h3 className="text-lg font-display font-bold text-white mb-1">Recent Activity</h3>
-              <p className="text-xs text-text-secondary">Last 5 processed events from the session</p>
+              <p className="text-xs text-content-muted">Last 5 processed events from the session</p>
             </div>
-            <button className="px-4 py-2 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl text-xs font-semibold text-white transition-all">
+            <button className="px-4 py-2 bg-surface-premium hover:bg-surface-card border border-white/5 rounded-xl text-xs font-semibold text-white transition-all">
               View Analytics
             </button>
           </div>
@@ -86,20 +86,20 @@ export default function Dashboard() {
           <div className="space-y-6">
             {[1, 2, 3, 4, 5].map((i) => (
               <div key={i} className="flex items-center gap-5 group cursor-pointer">
-                <div className="w-12 h-12 rounded-2xl bg-white/5 border border-white/5 flex items-center justify-center transition-all group-hover:bg-primary/20 group-hover:border-primary/20">
+                <div className="w-12 h-12 rounded-2xl bg-surface-premium border border-white/5 flex items-center justify-center transition-all group-hover:bg-primary/20 group-hover:border-primary/20">
                   <Activity className="w-5 h-5 text-secondary group-hover:text-primary-light" />
                 </div>
                 <div className="flex-1">
                   <p className="text-sm font-semibold text-white group-hover:text-primary-light transition-colors">
                     Event Processed
                   </p>
-                  <p className="text-xs text-text-secondary mt-1">
+                  <p className="text-xs text-content-muted mt-1">
                     Group {String.fromCharCode(64 + i)} • Action: {i % 2 === 0 ? 'READING' : 'ESSAY'}
                   </p>
                 </div>
                 <div className="text-right">
                   <p className="text-xs font-bold text-white tracking-tight">{i * 2}m ago</p>
-                  <p className="text-[10px] text-text-dim mt-1">Status: Success</p>
+                  <p className="text-[10px] text-content-subtle mt-1">Status: Success</p>
                 </div>
               </div>
             ))}
@@ -107,10 +107,10 @@ export default function Dashboard() {
         </div>
 
         {/* Quick Insights Sidebar */}
-        <div className="glass-card p-8 bg-gradient-to-br from-primary/10 to-transparent border-primary/20 scale-in card-stagger-2">
+        <div className="glass-card p-8 bg-surface-premium border-primary/20 scale-in card-stagger-2">
           <h3 className="text-lg font-display font-bold text-white mb-6">AI Insights</h3>
           <div className="space-y-6">
-            <div className="p-4 rounded-2xl bg-white/5 border border-white/5">
+            <div className="p-4 rounded-2xl bg-surface-card border border-white/5">
               <div className="flex items-center gap-3 mb-2 text-primary-light">
                 <Zap size={16} />
                 <p className="text-xs font-bold uppercase tracking-wider leading-none">Peak Period</p>
@@ -120,7 +120,7 @@ export default function Dashboard() {
               </p>
             </div>
             
-            <div className="p-4 rounded-2xl bg-white/5 border border-white/5">
+            <div className="p-4 rounded-2xl bg-surface-card border border-white/5">
               <div className="flex items-center gap-3 mb-2 text-accent-teal">
                 <ArrowUpRight size={16} />
                 <p className="text-xs font-bold uppercase tracking-wider leading-none">Group Lead</p>
@@ -130,7 +130,7 @@ export default function Dashboard() {
               </p>
             </div>
 
-            <button className="w-full mt-4 py-4 bg-gradient-primary hover:shadow-glow rounded-2xl text-sm font-bold text-white transition-all transform hover:scale-[1.02] active:scale-[0.98]">
+            <button className="w-full mt-4 py-4 bg-primary hover:bg-primary-medium shadow-premium rounded-2xl text-sm font-bold text-white transition-all transform hover:scale-[1.02] active:scale-[0.98]">
               Generate Detailed Report
             </button>
           </div>

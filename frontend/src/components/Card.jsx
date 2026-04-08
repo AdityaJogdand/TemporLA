@@ -12,15 +12,15 @@ export default function Card({ title, value, description, highlight }) {
 
   return (
     <div className={`glass-card glass-card-hover p-6 group transition-all duration-500 scale-in ${
-      highlight ? 'ring-1 ring-primary-light/30 bg-primary/5' : ''
+      highlight ? 'border-primary/40 bg-primary/10' : ''
     }`}>
       <div className="flex justify-between items-start mb-4">
         <p className="text-[10px] font-bold text-secondary-light uppercase tracking-widest opacity-70">
           {title}
         </p>
         {Icon && (
-          <div className={`p-2 rounded-xl transition-colors duration-300 ${
-            highlight ? 'bg-primary/20 text-primary-light' : 'bg-white/5 text-secondary'
+          <div className={`p-2 rounded-xl transition-all duration-300 ${
+            highlight ? 'bg-primary text-white shadow-premium' : 'bg-surface-premium text-secondary group-hover:text-primary-light'
           }`}>
             <Icon className="w-4 h-4" />
           </div>
@@ -34,7 +34,7 @@ export default function Card({ title, value, description, highlight }) {
       )}
       
       {description && (
-        <p className="text-xs text-text-dim font-medium leading-relaxed">
+        <p className="text-xs text-content-subtle font-medium leading-relaxed">
           {description}
         </p>
       )}

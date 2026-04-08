@@ -7,50 +7,33 @@ export default {
   theme: {
     extend: {
       colors: {
-        background: '#0F172A', // Deep Slate
-        foreground: '#F8FAFC',
-        primary: {
-          DEFAULT: '#6366F1', // Indigo
-          medium: '#4F46E5',
-          dark: '#4338CA',
-          light: '#818CF8',
-        },
-        secondary: {
-          DEFAULT: '#64748B', // Slate
-          dark: '#475569',
-          light: '#94A3B8',
-        },
-        surface: {
-          DEFAULT: '#FFFFFF',
-          dark: '#1E293B',
-          glass: 'rgba(255, 255, 255, 0.03)',
-        },
-        accent: {
-          teal: '#14B8A6',
-          violet: '#8B5CF6',
-          rose: '#F43F5E',
-        },
-        border: 'rgba(255, 255, 255, 0.1)',
-        text: {
-          primary: '#F8FAFC',
-          secondary: '#94A3B8',
-          dim: '#64748B',
-        }
+        background: '#0A0F1E', // Midnight Matte
+        'surface-premium': '#111827', // Matte Secondary
+        'surface-card': '#1E293B', // Matte Card
+        'primary': '#6366F1',
+        'primary-medium': '#4F46E5',
+        'primary-dark': '#4338CA',
+        'primary-light': '#818CF8',
+        'secondary': '#64748B',
+        'secondary-dark': '#475569',
+        'secondary-light': '#94A3B8',
+        'accent-teal': '#14B8A6',
+        'accent-violet': '#8B5CF6',
+        'accent-rose': '#F43F5E',
+        'border-primary': 'rgba(99, 102, 241, 0.2)',
+        'border-white': 'rgba(255, 255, 255, 0.05)',
+        'content-main': '#F8FAFC',
+        'content-muted': '#94A3B8',
+        'content-subtle': '#64748B',
       },
       fontFamily: {
         sans: ['Inter', 'sans-serif'],
         display: ['Outfit', 'sans-serif'],
       },
       boxShadow: {
-        'soft': '0 1px 3px rgba(0, 0, 0, 0.04)',
-        'soft-xl': '0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)',
-        'glass': '0 8px 32px 0 rgba(0, 0, 0, 0.37)',
-        'glow': '0 0 15px rgba(99, 102, 241, 0.3)',
-      },
-      backgroundImage: {
-        'gradient-primary': 'linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%)',
-        'gradient-dark': 'linear-gradient(180deg, #0F172A 0%, #1E293B 100%)',
-        'mesh': 'radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.15) 0, transparent 50%), radial-gradient(at 100% 100%, rgba(139, 92, 246, 0.1) 0, transparent 50%)',
+        'soft': '0 1px 3px rgba(0, 0, 0, 0.1)',
+        'premium': '0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -2px rgba(0, 0, 0, 0.1)',
+        'inner-glow': 'inset 0 0 0 1px rgba(255, 255, 255, 0.05)',
       },
       animation: {
         'fadeIn': 'fadeIn 0.5s ease-out forwards',

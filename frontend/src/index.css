@@ -28,23 +28,29 @@ body {
 }
 
 #root {
-  background-image: 
-    radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.1) 0px, transparent 50%),
-    radial-gradient(at 100% 100%, rgba(139, 92, 246, 0.05) 0px, transparent 50%);
+  background-color: #0A0F1E;
   background-attachment: fixed;
 }
 
 @layer components {
   .glass-card {
-    @apply bg-surface-dark/40 backdrop-blur-xl border border-white/5 rounded-2xl shadow-glass;
+    background-color: #1E293B;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 1rem;
+    box-shadow: theme('boxShadow.premium'), theme('boxShadow.inner-glow');
   }
   
   .glass-card-hover {
-    @apply hover:bg-surface-dark/60 hover:border-white/10 transition-all duration-300;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .glass-card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.4);
+    border-color: rgba(99, 102, 241, 0.2);
   }
   
   .text-gradient {
-    @apply bg-clip-text text-transparent bg-gradient-primary;
+    @apply text-primary;
   }
 }
 
